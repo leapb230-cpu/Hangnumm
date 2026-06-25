@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hangnum Snack Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#fff3e0,#ffe0f0,#e0f7ff);
+    scroll-behavior:smooth;
+}
+
+/* NAV */
+nav{
+    background:linear-gradient(90deg,#ff4d4d,#ffb300,#ff4dd2);
+    padding:15px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    list-style:none;
+}
+
+nav ul li{
+    margin:0 20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:700;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#000;
+    transform:scale(1.1);
+}
+
+/* HERO */
+.hero{
+    height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    background:linear-gradient(135deg,
+        rgba(255,77,77,0.8),
+        rgba(255,179,0,0.8),
+        rgba(255,77,210,0.8)
+    ),
+    url("image/hero.jpg");
+    background-size:cover;
+    background-position:center;
+}
+
+.hero h1{
+    font-size:65px;
+    margin-bottom:10px;
+    text-shadow:2px 2px 10px rgba(0,0,0,0.3);
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+.btn{
+    background:linear-gradient(90deg,#ff4d4d,#ffb300);
+    color:white;
+    padding:12px 28px;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    background:linear-gradient(90deg,#ffb300,#ff4dd2);
+}
+
+/* FEATURES */
+.features{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding:60px 20px;
+    flex-wrap:wrap;
+}
+
+.feature-box{
+    width:260px;
+    padding:25px;
+    text-align:center;
+    border-radius:20px;
+    color:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.feature-box:nth-child(1){
+    background:linear-gradient(135deg,#ff4d4d,#ff9800);
+}
+
+.feature-box:nth-child(2){
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+}
+
+.feature-box:nth-child(3){
+    background:linear-gradient(135deg,#ff4dd2,#9c27b0);
+}
+
+.feature-box:hover{
+    transform:translateY(-10px);
+}
+
+/* TITLE */
+.section-title{
+    text-align:center;
+    font-size:36px;
+    margin:50px 0 20px;
+    color:#ff4d4d;
+}
+
+/* PRODUCTS */
+.products{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    padding:20px;
+}
+
+.card{
+    width:250px;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-12px) rotate(1deg);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card h3{
+    padding:10px;
+    color:#ff4d4d;
+}
+
+.card p{
+    padding:0 10px;
+    color:#666;
+}
+
+.price{
+    padding:10px;
+    font-weight:bold;
+    color:#ff9800;
+}
+
+/* ABOUT */
+.about{
+    text-align:center;
+    padding:60px 20px;
+    background:linear-gradient(135deg,#fff,#ffe0f0);
+}
+
+/* CONTACT */
+.contact{
+    text-align:center;
+    padding:60px 20px;
+}
+
+form{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:2px solid #ffb300;
+    border-radius:8px;
+}
+
+button{
+    background:linear-gradient(90deg,#ff4d4d,#ffb300);
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* FOOTER */
+footer{
+    background:linear-gradient(90deg,#ff4d4d,#ffb300,#ff4dd2);
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section id="home" class="hero">
+    <div>
+        <h1>Hangnum 🍭</h1>
+        <p>Colorful • Tasty • Happy Snacks</p>
+        <a href="#products" class="btn">Shop Now</a>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-box">
+        <h3>🔥 Fresh Snacks</h3>
+        <p>Made daily</p>
+    </div>
+
+    <div class="feature-box">
+        <h3>💰 Cheap Price</h3>
+        <p>Best deal ever</p>
+    </div>
+
+    <div class="feature-box">
+        <h3>🚀 Fast Delivery</h3>
+        <p>Quick service</p>
+    </div>
+</section>
+
+<h2 class="section-title">Our Products</h2>
+
+<section id="products" class="products">
+
+    <div class="card">
+        <img src="image/tufu skin.jpg">
+        <h3>Tufu Skin</h3>
+        <p>Spicy snack</p>
+        <div class="price">$4.50</div>
+    </div>
+
+    <div class="card">
+        <img src="image/konjac.jpg">
+        <h3>Konjac</h3>
+        <p>Chewy & tasty</p>
+        <div class="price">$3.00</div>
+    </div>
+
+    <div class="card">
+        <img src="image/num sweet.jpg">
+        <h3>Sweet Snack</h3>
+        <p>Soft & delicious</p>
+        <div class="price">$3.00</div>
+    </div>
+    <div class="card">
+            <img src="image/skor.jpg">
+            <h3>Skor chin</h3>
+            <p>sweet.</p>
+            <div class="price">$2.00</div>
+        </div>
+
+        <div class="card">
+            <img src="image/potato.jpg">
+            <h3>Num domlong</h3>
+            <p>Colorful and salty.</p>
+            <div class="price">$1.50</div>
+        </div>
+        <div class="card">
+            <img src="image/numlokkhae.jpg">
+            <h3>Lok khae</h3>
+            <p>Colorful and sweet.</p>
+            <div class="price">$5.00</div>
+        </div>
+        <div class="card">
+        <img src="image/tufu skin.jpg">
+        <h3>Tufu Skin</h3>
+        <p>Spicy snack</p>
+        <div class="price">$4.50</div>
+    </div>
+
+    <div class="card">
+        <img src="image/konjac.jpg">
+        <h3>Konjac</h3>
+        <p>Chewy & tasty</p>
+        <div class="price">$3.00</div>
+    </div>
+
+    <div class="card">
+        <img src="image/num sweet.jpg">
+        <h3>Sweet Snack</h3>
+        <p>Soft & delicious</p>
+        <div class="price">$3.00</div>
+    </div>
+    <div class="card">
+            <img src="image/skor.jpg">
+            <h3>Skor chin</h3>
+            <p>sweet.</p>
+            <div class="price">$2.00</div>
+        </div>
+
+        <div class="card">
+            <img src="image/potato.jpg">
+            <h3>Num domlong</h3>
+            <p>Colorful and salty.</p>
+            <div class="price">$1.50</div>
+        </div>
+        <div class="card">
+            <img src="image/numlokkhae.jpg">
+            <h3>Lok khae</h3>
+            <p>Colorful and sweet.</p>
+            <div class="price">$5.00</div>
+        </div>
+
+
+</section>
+
+<section id="about" class="about">
+    <h2>About Us</h2>
+    <p>Hangnum Snack Shop offers a variety of delicious Chinese snacks. We bring you tasty, spicy, and sweet snacks that are popular in China. Our snacks are carefully selected to ensure good quality and great flavor. We aim to share the unique taste of Chinese street food with everyone. Thank you for choosing Hangnum Snack Shop.</p>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+
+    <form>
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <textarea rows="5" placeholder="Your Message"></textarea>
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+<footer>
+    © 2026 Hangnum Snack Shop | Made with 
+</footer>
+
+</body>
+</html>
